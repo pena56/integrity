@@ -1,0 +1,76 @@
+/* INTEGRITY — global layout. Layer stacking matches docs/ARCHITECTURE.md */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0a0f;
+  color: #e8e8ee;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+#g-world {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.g-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+#g-canvas-effects {
+  z-index: 400;
+}
+
+#g-canvas-entities {
+  z-index: 500;
+}
+
+#g-ui-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 900;
+  pointer-events: none;
+}
+
+/* UI children re-enable pointer events as needed */
+#g-ui-root > * {
+  pointer-events: auto;
+}
+
+/* DeviceGuard block screen */
+.g-device-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  padding: 2rem;
+  pointer-events: auto;
+}
+
+.g-device-block h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.g-device-block p {
+  max-width: 28rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}

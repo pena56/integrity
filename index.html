@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="INTEGRITY — Defend your portfolio from rogue machines." />
+    <title>INTEGRITY</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Portfolio world (real HTML — the defended surface). Chapters inject content here. -->
+    <div id="g-world"></div>
+
+    <!-- Background effects canvas (z-index 400) -->
+    <canvas id="g-canvas-effects" class="g-canvas"></canvas>
+
+    <!-- Entity canvas (z-index 500) -->
+    <canvas id="g-canvas-entities" class="g-canvas"></canvas>
+
+    <!-- UI overlay root (z-index 900) -->
+    <div id="g-ui-root"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
