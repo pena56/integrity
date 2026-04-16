@@ -1,0 +1,204 @@
+/* ─── Portfolio Chapter 1 — World Styles ────────────────────────────────────
+   p-  prefix = portfolio element
+   d-  prefix = degradation stage class (applied by DegradationSystem)
+   ws- prefix = weapon slot id
+   ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── Hero section ─────────────────────────────────────────────────────────── */
+
+.p-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0a0a0f;
+}
+
+/* Subtle grid overlay — first thing to degrade visually */
+.p-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.p-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 680px;
+  padding: 0 2rem;
+}
+
+/* ── Available badge ──────────────────────────────────────────────────────── */
+
+.p-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.06);
+  text-transform: uppercase;
+}
+
+.p-hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+  animation: p-pulse 2s ease-in-out infinite;
+}
+
+@keyframes p-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Name ─────────────────────────────────────────────────────────────────── */
+
+.p-hero-name {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.p-hero-name-first {
+  display: block;
+  color: #e2e8f0;
+}
+
+.p-hero-name-last {
+  display: block;
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Title ────────────────────────────────────────────────────────────────── */
+
+.p-hero-title {
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.375rem);
+  font-weight: 400;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+
+/* ── Tagline ──────────────────────────────────────────────────────────────── */
+
+.p-hero-tagline {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  color: #64748b;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+/* ── CTA buttons ──────────────────────────────────────────────────────────── */
+
+.p-hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.p-hero-cta {
+  display: inline-block;
+  padding: 0.7rem 1.75rem;
+  background: #6366f1;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.p-hero-cta:hover {
+  background: #4f46e5;
+  box-shadow: 0 0 28px rgba(99, 102, 241, 0.55);
+}
+
+.p-hero-work {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 1.25rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.p-hero-work:hover {
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+/* ── Weapon slots ─────────────────────────────────────────────────────────── */
+
+.p-weapon-slot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  /* Visual indicator — replaced by WeaponSystem sprite in Sprint 3 */
+  border: 1px dashed rgba(99, 102, 241, 0.25);
+  border-radius: 6px;
+}
+
+#ws-hero-left  { left:  3rem; }
+#ws-hero-right { right: 3rem; }
+
+/* ── Degradation overrides ────────────────────────────────────────────────── */
+/* DegradationSystem applies these in Sprint 3. Defined here so the author
+   can see the visual intent alongside the base styles. */
+
+.d-damaged .p-hero-name-last {
+  background: none;
+  -webkit-text-fill-color: #888;
+  color: #888;
+}
+
+.d-damaged .p-hero-badge {
+  border-color: rgba(255, 100, 50, 0.3);
+  color: #f97316;
+}
+
+.d-critical .p-hero-name,
+.d-critical .p-hero-title {
+  font-family: serif;
+  letter-spacing: 0;
+}
+
+.d-destroyed .p-hero-name {
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: normal;
+  color: #444;
+}

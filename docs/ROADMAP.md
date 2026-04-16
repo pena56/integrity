@@ -12,11 +12,11 @@
 - [ ] ESLint + Prettier config
 
 ### Sprint 2 (Days 3–4): First enemy on screen
-- [ ] Canvas renderer (2-layer setup)
-- [ ] Enemy base class
-- [ ] Walker enemy (canvas draw + behavior)
-- [ ] EnemySystem (spawning, pooling, update loop)
-- [ ] Chapter 1 section 1 (Hero) HTML/CSS skeleton
+- [x] Canvas renderer (2-layer setup)
+- [x] Enemy base class
+- [x] Walker enemy (canvas draw + behavior)
+- [x] EnemySystem (spawning, pooling, update loop)
+- [x] Chapter 1 section 1 (Hero) HTML/CSS skeleton
 
 ### Sprint 3 (Days 5–6): Degradation + first weapon
 - [ ] DegradableElement class

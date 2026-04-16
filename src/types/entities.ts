@@ -1,27 +1,7 @@
 import type { Vec2 } from './Vec2';
 
-// Sprint 1 stubs. These describe the minimum shape the core engine needs to know.
-// Concrete classes live in src/entities/ and are introduced in Sprint 2+.
-// When a concrete class is introduced, it must satisfy (or extend) the stub below.
-
-/** A runtime enemy on the board. */
-export interface Enemy {
-  readonly id: string;
-  readonly position: Vec2;
-  readonly hp: number;
-}
-
-/** A deployed weapon (tower). */
-export interface Weapon {
-  readonly id: string;
-  readonly position: Vec2;
-}
-
-/** An in-flight projectile (pooled). */
-export interface Projectile {
-  readonly id: string;
-  readonly position: Vec2;
-}
+// Sprint 1 stubs promoted to full runtime shapes in Sprint 2.
+// Concrete classes in src/entities/ implement these interfaces.
 
 /** One of four visual damage stages applied to a DegradableElement. */
 export type DamageStage = {
@@ -35,4 +15,31 @@ export type DamageStage = {
 export interface DegradableElement {
   readonly el: HTMLElement;
   readonly currentStage: 0 | 1 | 2 | 3;
+}
+
+/** A runtime enemy on the board. Concrete subclass: src/entities/Enemy.ts */
+export interface Enemy {
+  readonly id: string;
+  /** Mutable Vec2 — move by writing position.x / position.y directly. */
+  readonly position: Vec2;
+  hp: number;
+  readonly maxHp: number;
+  /** Actual pixels per second (base speed × tier multiplier). */
+  readonly speed: number;
+  readonly xpValue: number;
+  readonly tier: 1 | 2 | 3;
+  /** False once the enemy is killed or escapes. EnemySystem removes it next frame. */
+  alive: boolean;
+}
+
+/** A deployed weapon (tower). */
+export interface Weapon {
+  readonly id: string;
+  readonly position: Vec2;
+}
+
+/** An in-flight projectile (pooled). */
+export interface Projectile {
+  readonly id: string;
+  readonly position: Vec2;
 }
